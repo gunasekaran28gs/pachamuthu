@@ -45,9 +45,9 @@ export default function StatsCounter({ title = "Academic Achievers 2025 Exams" }
         // 1. Panel opens from a smaller rounded window
         tl.fromTo(
           "[data-panel]",
-          { clipPath: "inset(6% 6% 6% 6% round 2rem)" },
+          { clipPath: "inset(6% 6% 6% 6% round 6px)" },
           {
-            clipPath: "inset(0% 0% 0% 0% round 2rem)",
+            clipPath: "inset(0% 0% 0% 0% round 6px)",
             duration: 1.1,
             ease: "power4.inOut",
             clearProps: "clipPath", // lets the box shadow show after the reveal
@@ -103,11 +103,11 @@ export default function StatsCounter({ title = "Academic Achievers 2025 Exams" }
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full bg-white py-8 md:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section ref={sectionRef} id="achievers" className="w-full bg-linen-light py-12 md:py-16">
+      <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
          {/* Header */}
-          <div className="relative px-6 pt-5 pb-8 sm:px-10 sm:pt-5 lg:px-8 lg:pt-5 lg:pb-6">
-            <h2 className="text-[2rem] text-center font-bold leading-[1.1] tracking-tight sm:text-2xl lg:text-3xl">
+          <div className="pb-8">
+            <h2 className="section-title text-center">
               {title.split(" ").map((word, i) => (
                 <Fragment key={i}>
                   <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
@@ -123,7 +123,7 @@ export default function StatsCounter({ title = "Academic Achievers 2025 Exams" }
 
         <Card
           data-panel
-          className="gap-0 overflow-hidden rounded-[2rem] border bg-white p-4 text-[#0A2146] shadow-md"
+          className="gap-0 overflow-hidden rounded-md bg-white p-4 text-charcoal shadow-none ring-0"
         >
          
           {/* Stats: 2 columns on mobile, 4 on desktop */}
@@ -149,15 +149,15 @@ export default function StatsCounter({ title = "Academic Achievers 2025 Exams" }
                   data-icon
                   aria-hidden="true"
                   strokeWidth={1.6}
-                  className="h-6 w-6 text-[#E9A92B] sm:h-7 sm:w-7"
+                  className="h-6 w-6 text-gold sm:h-7 sm:w-7"
                 />
-                <p className="mt-5 text-[1.35rem] font-semibold leading-none tracking-tight tabular-nums sm:mt-6 sm:text-4xl lg:text-3xl xl:text-4xl">
+                <p className="mt-5 font-heading text-[1.35rem] leading-none text-burgundy tabular-nums sm:mt-6 sm:text-4xl lg:text-3xl xl:text-4xl">
                   <span data-count={value}>{formatNumber(value)}</span>
-                  <span className="text-[#E9A92B]">{suffix}</span>
+                  <span>{suffix}</span>
                 </p>
                 <p
                   data-label
-                  className="mt-3 max-w-[15rem] text-[12px] leading-snug text-[#0A2146]/70 sm:text-base"
+                  className="mt-3 max-w-[15rem] text-sm leading-snug sm:text-base"
                 >
                   {label}
                 </p>

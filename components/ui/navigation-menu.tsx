@@ -54,14 +54,9 @@ function NavigationMenuItem({
   )
 }
 
-// const navigationMenuTriggerStyle = cva(
-//   "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
-// )
-
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max uppercase items-center justify-center rounded-md px-4 py-2 text-[clamp(10px,1vw,12px)] leading-none tracking-[0.07em] font-bold text-white transition-all outline-none hover:bg-blue-900 hover:text-white focus:bg-blue-900 focus:text-white focus-visible:ring-3 focus-visible:ring-blue-400/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-blue-700 data-popup-open:hover:bg-blue-900 data-popup-open:text-white data-open:bg-blue-900 data-open:hover:bg-blue-900 data-open:text-white"
+  "group/navigation-menu-trigger inline-flex h-9 w-max cursor-pointer items-center justify-center rounded-md bg-transparent px-2 text-[15px] font-normal text-charcoal underline-offset-8 transition-colors outline-none hover:bg-transparent hover:text-brand hover:underline focus:bg-transparent focus-visible:ring-3 focus-visible:ring-ring/50 xl:px-2.5 xl:text-[17px] data-popup-open:text-brand data-popup-open:underline"
 )
-
 
 function NavigationMenuTrigger({
   className,

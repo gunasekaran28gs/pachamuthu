@@ -9,7 +9,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-serif-heading);
+  /* Site palette */
+  --color-brand: #00468b;
+  --color-brand-dark: #003366;
+  --color-charcoal: #333333;
+  --color-burgundy: #650d18;
+  --color-linen: #e6e1d8;
+  --color-linen-light: #f8f5f2;
+  --color-cream: #f1e4d1;
+  --color-gold: #b98a4a;
+  --color-line: #e5e2dd;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,12 +60,12 @@
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #333333;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #00468b;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -66,7 +76,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #00468b;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -126,121 +136,16 @@
   }
   html {
     @apply font-sans;
+    /* keeps #anchors clear of the sticky header */
+    scroll-padding-top: 9rem;
   }
 }
 
-.page-width{
-  max-width: 1400px;
-  margin: 0 auto;
-}
-.navigation-menu-link{
-  font-size: clamp(10px, 1vw, 12px);
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-.navigation-menu-content{
-  font-size: clamp(10px, 1vw, 12px);
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-.button-primary{
-  background-color: #F7941D;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 12px;
-}
-.pulse-animate {
-  animation: glowPulse 2.8s ease-in-out infinite;
-}
-
-@keyframes glowPulse {
-  0% {
-    box-shadow: 0 0 5px #F7941D;
+@layer components {
+  .btn-brand {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand px-6 py-2.5 text-center text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
   }
-  50% {
-    box-shadow: 0 0 20px #F7941D;
+  .section-title {
+    @apply text-balance font-heading text-2xl font-normal leading-snug text-black sm:text-[32px];
   }
-  100% {
-    box-shadow: 0 0 5px #F7941D;
-  }
-}
-
-@theme {
-  --animate-shimmer: shimmer 2s infinite;
-
-  @keyframes shimmer {
-    100% {
-      transform: translateX(100%);
-    }
-  }
-}
-
-.slide-content {
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    /* box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.1), inset 0 0 20px 10px rgba(255, 255, 255, 1); */
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-}
-
-.title-gradient {
-    background: linear-gradient(45deg, #F7941D, #FFB347);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: bold;
-}
-
-.about-label {
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #00468B;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-}
-.about-label-line {
-    flex-grow: 1;
-    height: 2px;
-    background: rgb(229, 229, 229);
-}
-.about-vertical-bar {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: #1e3a8a;
-    border-radius: 2px;
-    transition: all .4s ease;
-}
-.about-home-content:hover .about-vertical-bar {
-    width: 8px;
-    background: #3b82f6;
-    box-shadow: 0 0 15px #3b82f64d;
-}
-.contact-card {
-    background: white;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.1), inset 0 0 20px 10px rgba(255, 255, 255, 1);
-}
-.icon-wrapper{
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.icon-wrapper svg{
-    width: 24px;
 }

@@ -6,6 +6,7 @@ import { getImageProps } from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Keyboard, A11y } from "swiper/modules";
 import gsap from "gsap";
+import { site } from "@/lib/site";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -23,52 +24,52 @@ const slides = [
     label: "Arts & Science",
     image: { desktop: "/college-slide-1.webp", mobile: "/college-slide-1.webp" },
     focus: "50% 35%",
-    alt: "Students walking together outside the main academic block",
+    alt: "Red-brick campus building and garden pavilion",
     titlePrefix: "Pachamuthu College of",
     title: "Arts & Science",
     description:
       "Undergraduate and postgraduate programmes across our colleges. Send an enquiry and our admissions team will call you back.",
     primary: { text: "Send an enquiry", href: "/#contact" },
-    secondary: { text: "Call admissions", href: "tel:+910000000000" },
+    secondary: { text: "Call admissions", href: site.phoneHref },
   },
   {
     id: "pharmacy",
     label: "Pharmacy",
     image: { desktop: "/college-slide-2.webp", mobile: "/college-slide-2.webp" },
     focus: "50% 50%",
-    alt: "Aerial view of the college campus buildings",
+    alt: "Curved white entrance of Pachamuthu College of Pharmacy",
     titlePrefix: "Pachamuthu College of",
     title: "Pharmacy",
     description:
       "Engineering, arts and science, management and more. Compare our institutions and find the right fit.",
     primary: { text: "Explore colleges", href: "/#institutions" },
-    secondary: { text: "View courses", href: "/#courses" },
+    secondary: { text: "View courses", href: "/#institutions" },
   },
   {
     id: "nursing",
     label: "Nursing",
     image: { desktop: "/college-slide-3.webp", mobile: "/college-slide-3.webp" },
     focus: "60% 40%",
-    alt: "Final-year students in formal wear at a campus recruitment drive",
+    alt: "Pachamuthu College of Nursing building",
     titlePrefix: "Pachamuthu College of",
     title: "Nursing",
     description:
       "Aptitude training, soft skills, internships and campus recruitment drives, run by a dedicated placement cell.",
     primary: { text: "See placement support", href: "/#placements" },
-    secondary: { text: "View courses", href: "/#courses" },
+    secondary: { text: "View courses", href: "/#institutions" },
   },
   {
     id: "physiotherapy",
     label: "Physiotherapy",
     image: { desktop: "/college-slide-4.webp", mobile: "/college-slide-4.webp" },
     focus: "40% 50%",
-    alt: "Students studying in the college library",
+    alt: "Three students in lab coats studying an anatomy model",
     titlePrefix: "Pachamuthu College of",
     title: "Physiotherapy",
     description:
       "Everything students need to learn and live well, all on one campus. Take a look around.",
     primary: { text: "View facilities", href: "/#facilities" },
-    secondary: { text: "Open gallery", href: "/#gallery" },
+    secondary: { text: "Contact us", href: "/#contact" },
   },
 ];
 
@@ -186,7 +187,7 @@ export default function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label="Highlights"
-      className="relative h-[68svh] min-h-[560px] w-full overflow-hidden bg-slate-950 text-white md:h-[90svh] md:max-h-[920px]"
+      className="relative h-[68svh] min-h-[520px] w-full overflow-hidden bg-charcoal text-white md:h-[80svh] md:max-h-[900px]"
     >
       <Swiper
         modules={[Autoplay, EffectFade, Keyboard, A11y]}
@@ -219,26 +220,30 @@ export default function HeroSlider() {
                   <HeroImage slide={slide} priority={i === 0} />
                 </div>
 
-                {/* Mobile: dark from the bottom where text sits. Desktop: dark from the left. */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10 md:bg-gradient-to-r md:from-black/75 md:via-black/35 md:to-transparent" />
+                {/* Even shade keeps the centered text readable on every photo */}
+                <div className="absolute inset-0 bg-black/50" />
 
-                <div className="relative z-10 mx-auto flex h-full max-w-350 items-end px-5 pb-28 sm:px-8 md:items-center md:px-12 md:pb-0">
-                  <div className="slide-content w-full max-w-2xl">
-                    <Heading className="text-[1.5rem] leading-[1.08] tracking-tight sm:text-3xl lg:text-5xl lg:leading-[1.02]">
+                <div className="relative z-10 mx-auto flex h-full max-w-5xl items-center justify-center px-5 pb-16 text-center sm:px-8">
+                  <div className="w-full">
+                    <Heading className="font-heading font-normal uppercase">
                       {slide.titlePrefix && (
-                        <AnimatedWords text={slide.titlePrefix} className=" font-extrabold text-white" />
+                        <span className="mb-2 block text-sm leading-normal tracking-[0.12em] sm:text-xl">
+                          <AnimatedWords text={slide.titlePrefix} />
+                        </span>
                       )}
-                      <AnimatedWords text={slide.title} className="font-extrabold title-gradient text-white" />
+                      <span className="block text-[2rem] leading-tight tracking-[0.04em] sm:text-5xl lg:text-7xl">
+                        <AnimatedWords text={slide.title} />
+                      </span>
                     </Heading>
 
                     <p
                       data-desc
-                      className="mt-4 line-clamp-3 max-w-md text-[15px] leading-relaxed text-white/85 sm:line-clamp-none sm:text-lg md:mt-6"
+                      className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg md:mt-6"
                     >
                       {slide.description}
                     </p>
 
-                    <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap md:mt-9">
+                    <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-8">
                       <CTA data-btn href={slide.primary.href} variant="primary">
                         {slide.primary.text}
                       </CTA>
@@ -269,7 +274,7 @@ export default function HeroSlider() {
               >
                 <span
                   className={`mb-3 hidden text-sm transition-colors md:block ${
-                    active === i ? "text-white" : "text-white/55 group-hover:text-white/80"
+                    active === i ? "text-white" : "text-white/80 group-hover:text-white"
                   }`}
                 >
                   {slide.label}
@@ -317,7 +322,7 @@ function HeroImage({ slide, priority }) {
   const common = { alt: slide.alt, fill: true, sizes: "100vw", priority };
   const {
     props: { srcSet: desktopSrcSet },
-  } = getImageProps({ ...common, src: slide.image.desktop, quality: 80 });
+  } = getImageProps({ ...common, src: slide.image.desktop, quality: 75 });
   const {
     props: { srcSet: mobileSrcSet, ...rest },
   } = getImageProps({ ...common, src: slide.image.mobile ?? slide.image.desktop, quality: 75 });
@@ -336,13 +341,9 @@ function HeroImage({ slide, priority }) {
 }
 
 function CTA({ href, variant, children, ...props }) {
-  const base =
-    "inline-flex min-h-12 items-center justify-center rounded-full px-5 text-center text-sm font-medium leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-7";
-  const styles =
-    variant === "primary"
-      ? "bg-white text-slate-900 hover:bg-white/85"
-      : "border border-white/60 text-white hover:border-white hover:bg-white/10";
-  const className = `${base} ${styles}`;
+  const className = `btn-brand ${
+    variant === "primary" ? "" : "bg-white text-charcoal hover:bg-cream"
+  }`;
 
   const isExternal = /^(tel:|mailto:|https?:)/.test(href);
   return isExternal ? (
