@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "./SmartLink";
 import { Dialog } from "@base-ui/react/dialog";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainMenu, site, topLinks } from "@/lib/site";
@@ -25,8 +25,8 @@ export default function MenuDrawer() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/45 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed inset-y-0 left-0 z-50 flex w-[min(88vw,400px)] flex-col bg-white text-charcoal outline-none transition-transform duration-300 ease-out data-ending-style:-translate-x-full data-starting-style:-translate-x-full motion-reduce:transition-none">
-          <div className="flex items-center justify-between bg-linen-light px-6 py-4">
+        <Dialog.Popup className="fixed inset-y-0 left-0 z-50 flex w-[min(88vw,400px)] flex-col bg-white text-ink outline-none transition-transform duration-300 ease-out data-ending-style:-translate-x-full data-starting-style:-translate-x-full motion-reduce:transition-none">
+          <div className="flex items-center justify-between bg-mist px-6 py-4">
             <Dialog.Title className="font-heading text-xl">Menu</Dialog.Title>
             <Dialog.Close
               aria-label="Close menu"
@@ -49,7 +49,7 @@ export default function MenuDrawer() {
                       className="size-5 transition-transform group-open:rotate-180"
                     />
                   </summary>
-                  <ul className="border-b border-line bg-linen-light px-4 py-2">
+                  <ul className="border-b border-line bg-mist px-4 py-2">
                     {items.map((item) => (
                       <li key={item.title}>
                         <Link

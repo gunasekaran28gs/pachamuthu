@@ -15,15 +15,15 @@ const details = [
 export default function ContactHome() {
   return (
     <section id="contact" className="bg-white py-12 md:py-16">
-      <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-        <h2 className="section-title text-center">Get in Touch with Us</h2>
+      <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <h2 className="heading-lg text-center text-navy">Get in Touch with Us</h2>
         <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-2 lg:gap-8">
-          <div className="flex flex-col justify-center divide-y divide-charcoal/15 bg-linen-light px-4 py-4 sm:px-10">
+          <div className="flex flex-col justify-center divide-y divide-ink/15 bg-mist px-4 py-4 sm:px-10">
             {details.map(({ icon: Icon, label, text, href }) => (
               <div key={label} className="flex gap-4 py-6 sm:gap-5">
-                <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-gold" strokeWidth={1.6} />
+                <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-gold-deep" strokeWidth={1.6} />
                 <div className="min-w-0">
-                  <h3 className="text-lg text-burgundy">{label}</h3>
+                  <h3 className="text-lg text-navy">{label}</h3>
                   {href ? (
                     <a href={href} className="mt-1 block wrap-anywhere text-[17px] hover:text-brand hover:underline">
                       {text}

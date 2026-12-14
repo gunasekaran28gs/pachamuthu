@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./SmartLink";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -26,7 +26,7 @@ export default function NavigationMenuBar() {
                     {items.map((item) => (
                       <li key={item.title}>
                         <NavigationMenuLink
-                          className="px-3 py-2.5 text-base text-charcoal hover:bg-linen-light hover:text-brand focus:bg-linen-light"
+                          className="px-3 py-2.5 text-base text-ink hover:bg-mist hover:text-brand focus:bg-mist"
                           render={<Link href={item.href}>{item.title}</Link>}
                         />
                       </li>

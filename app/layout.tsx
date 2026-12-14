@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Jost, Libre_Baskerville } from "next/font/google";
+import { Roboto, Urbanist } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { cn } from "@/lib/utils";
 
-const jost = Jost({ subsets: ["latin"], variable: "--font-sans" });
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans" });
 
-const baskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-serif-heading",
-});
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-serif-heading" });
 
 export const metadata: Metadata = {
   title: "Pachamuthu Group of Institutions",
@@ -22,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", "font-sans", jost.variable, baskerville.variable)}
+      className={cn("h-full", "antialiased", "font-sans", roboto.variable, urbanist.variable)}
     >
       <body className="min-h-full flex flex-col">
         <Header />

@@ -1,253 +1,108 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaYoutube,
-  FaLinkedinIn,
-  FaCheck,
-} from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaYoutube, FaLinkedinIn } from "react-icons/fa6";
+import { colleges, recognitions } from "@/lib/home";
+import { site } from "@/lib/site";
+
+const social = [
+  { label: "Facebook", href: "https://www.facebook.com/pachamuthu", icon: FaFacebookF },
+  { label: "Instagram", href: "https://www.instagram.com/pachamuthu", icon: FaInstagram },
+  { label: "YouTube", href: "#", icon: FaYoutube },
+  { label: "LinkedIn", href: "#", icon: FaLinkedinIn },
+];
+
+const columns = [
+  {
+    title: "Our colleges",
+    links: colleges.map((c) => ({ title: c.name, href: `/#${c.id}` })),
+  },
+  {
+    title: "Quick links",
+    links: [
+      { title: "About us", href: "/about" },
+      { title: "Facilities", href: "/#facilities" },
+      { title: "Placements", href: "/#placements" },
+      { title: "Gallery", href: "/contact" },
+      { title: "Contact us", href: "/contact" },
+    ],
+  },
+  {
+    title: "Student support",
+    links: [
+      { title: "Anti-ragging cell", href: "/contact" },
+      { title: "Women empowerment", href: "/contact" },
+      { title: "Campus transport routes", href: "/contact" },
+      { title: "University rank holders", href: "/about" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal text-[15px] text-white/85">
-      <div className="mx-auto max-w-[1500px] px-4 py-14 sm:px-6 lg:px-8">
-        {/* Footer Main */}
-        <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-
-          {/* About */}
-          <div className="space-y-4 lg:col-span-2">
-            <div className="flex items-center gap-3">
-              <Image src="/logo-v1.png" alt="" width={80} height={80} className="rounded-md bg-white p-1.5" />
-
-              <div>
-                <div className="font-heading text-lg font-bold text-white">
-                  PACHAMUTHU
-                </div>
-
-                <div className="text-xs uppercase tracking-widest">
-                  Group of Institutions
-                </div>
-              </div>
-            </div>
-
-            <p className="max-w-sm leading-relaxed">
-              Dedicated to nurturing future-ready healthcare professionals,
-              scientists, educators, and leaders through state-of-the-art
-              academic programs in Dharmapuri.
+    <footer className="bg-navy-deep text-[15px] text-white/80">
+      <div className="mx-auto max-w-site px-5 pt-14 pb-8 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+          <div className="space-y-5 sm:col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-flex items-center gap-3 rounded-lg bg-white p-2 pr-4">
+              <Image src="/logo-v1.png" alt="" width={56} height={56} />
+              <span className="font-heading font-bold uppercase leading-tight text-navy">
+                Pachamuthu
+                <span className="block text-[11px] tracking-wider">Group of Institutions</span>
+              </span>
+            </Link>
+            <p className="max-w-xs leading-relaxed">
+              Arts & science, pharmacy, nursing, allied health, physiotherapy and teacher education
+              on one campus in Dharmapuri.
             </p>
-
-            {/* Social Media */}
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://www.facebook.com/pachamuthu"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-charcoal transition-colors hover:bg-cream"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="https://www.instagram.com/pachamuthu"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-charcoal transition-colors hover:bg-cream"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="#"
-                aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-charcoal transition-colors hover:bg-cream"
-              >
-                <FaYoutube />
-              </a>
-
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-charcoal transition-colors hover:bg-cream"
-              >
-                <FaLinkedinIn />
-              </a>
-            </div>
-          </div>
-
-          {/* Our Colleges */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              Our Colleges
-            </h4>
-
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/#institutions"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Arts &amp; Science
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#institutions"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  College of Nursing
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#institutions"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  College of Pharmacy
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#institutions"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Physiotherapy (BPT)
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#institutions"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Allied Health Sciences
-                </Link>
-              </li>
+            <ul className="flex gap-2">
+              {social.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex size-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-gold hover:bg-gold hover:text-navy-deep"
+                  >
+                    <Icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Portals & Info */}
+          {columns.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">{title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {links.map((l) => (
+                  <li key={l.title}>
+                    {/* plain <a> so /#college links open the right tab */}
+                    <a href={l.href} className="hover:text-white hover:underline">
+                      {l.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              Portals &amp; Info
-            </h4>
-
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/#achievers"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  University Rank Holders
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#placements"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Placement Cell
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#committees"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Anti-Ragging Cell
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#committees"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Women Empowerment
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/#contact"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Campus Transport Routes
-                </Link>
-              </li>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Recognition</h2>
+            <ul className="mt-4 space-y-2.5">
+              {recognitions.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
             </ul>
-          </div>
-
-          {/* Affiliations */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              Affiliations
-            </h4>
-
-            <div className="space-y-3">
-              <div className="flex items-start gap-2">
-                <FaCheck className="mt-1 shrink-0 text-cream" />
-                <span>Approved by UGC</span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <FaCheck className="mt-1 shrink-0 text-cream" />
-                <span>Indian Nursing Council (INC)</span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <FaCheck className="mt-1 shrink-0 text-cream" />
-                <span>Pharmacy Council of India (PCI)</span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <FaCheck className="mt-1 shrink-0 text-cream" />
-                <span>TN M.G.R. Medical University</span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <FaCheck className="mt-1 shrink-0 text-cream" />
-                <span>Periyar University, Salem</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-6 text-sm sm:flex-row">
-          <div>
-            © 2026 Pachamuthu Group Institutions. All Rights Reserved.
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/privacy-policy"
-              className="transition-colors hover:text-white hover:underline"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-white hover:underline"
-            >
-              Terms of Service
-            </Link>
-
-            <Link
-              href="/mandatory-disclosures"
-              className="transition-colors hover:text-white hover:underline"
-            >
-              Mandatory Disclosures
-            </Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><Link href="/privacy-policy" className="hover:text-white hover:underline">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white hover:underline">Terms of Service</Link></li>
+            <li><Link href="/mandatory-disclosures" className="hover:text-white hover:underline">Mandatory Disclosures</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

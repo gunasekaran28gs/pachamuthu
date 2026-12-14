@@ -8,7 +8,7 @@ export default function SocialMedia() {
         aria-label="Facebook"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-charcoal text-white transition-colors hover:bg-brand"
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
       >
         <FaFacebookF className="text-base" />
       </a>
@@ -18,7 +18,7 @@ export default function SocialMedia() {
         aria-label="Instagram"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-charcoal text-white transition-colors hover:bg-brand"
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
       >
         <FaInstagram className="text-base" />
       </a>
